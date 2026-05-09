@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TutorIA — Chat RAG Local</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">🧠 TutorIA</div>
+    <div class="sidebar-sub">RAG · Ollama · Local</div>
+
+    <div class="divider"></div>
+
+    <!-- Configuración del backend -->
+    <label class="field-label">URL del Backend</label>
+    <input id="backendUrl" type="text" value="http://localhost:8000" class="input-field"/>
+    <button class="btn-secondary" onclick="checkStatus()">Verificar conexión</button>
+    <div id="status-badge" class="status-badge">⚪ Sin verificar</div>
+
+    <div class="divider"></div>
+
+    <!-- Subir documento -->
+    <label class="field-label">Cargar Documento</label>
+    <label class="upload-area" id="uploadArea">
+      <span id="uploadLabel">📄 PDF, TXT, MD o .pl</span>
+      <input type="file" id="fileInput" accept=".pdf,.txt,.md,.pl" style="display:none" onchange="uploadFile(this)"/>
+    </label>
+    <div id="upload-status" class="upload-status"></div>
+
+    <div class="divider"></div>
+
+    <button class="btn-danger" onclick="resetVectorstore()">🗑️ Limpiar documentos</button>
+
+    <div class="divider"></div>
+    <div class="sidebar-footer">
+      <a href="https://ollama.com" target="_blank">↗ Ollama</a>
+      <a href="https://obsidian.md" target="_blank">↗ Obsidian</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CHAT -->
+  <main class="chat-area">
+
+    <div class="chat-header">
+      <div>
+        <h1>Chat con tus documentos</h1>
+        <p class="chat-subheader">Pregunta cualquier cosa sobre el documento que cargaste</p>
+      </div>
+      <div id="docs-count" class="docs-count">Sin documentos</div>
+    </div>
+
+    <div id="messages" class="messages">
+      <div class="message bot-message">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-bubble">
+          <p>Hola! Soy TutorIA. Carga un documento en el panel izquierdo y luego hazme cualquier pregunta sobre su contenido.</p>
+          <p style="margin-top:.5rem; opacity:.6; font-size:.8rem;">Usando modelos locales con Ollama — sin APIs de pago.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="input-row">
+        <textarea
+          id="queryInput"
+          class="query-input"
+          placeholder="Escribe tu pregunta aquí..."
+          rows="2"
+          onkeydown="handleKey(event)"
+        ></textarea>
+        <button class="btn-send" onclick="sendQuery()" id="sendBtn">
+          <span>↑</span>
+        </button>
+      </div>
+      <div class="input-hint">Enter para enviar · Shift+Enter para nueva línea</div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
