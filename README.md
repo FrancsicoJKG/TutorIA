@@ -18,10 +18,6 @@ proyecto/
 │   ├── .nojekyll
 │   ├── index.html
 │   └── styles.css
-├── obsidian-vault/       ← Abre esto en Obsidian
-│   ├── TutorIA Hub.md
-│   ├── Preguntas y Respuestas.md
-│   └── Stack Tecnológico.md
 └── .gitignore
 ```
 
